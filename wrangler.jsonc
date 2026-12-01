@@ -2,7 +2,7 @@
   "name": "rifa-por-patty",
   "main": "worker.js",
   "compatibility_date": "2025-07-01",
-  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "assets": { "directory": "./rifa-por-patty/public", "binding": "ASSETS" },
   "d1_databases": [
     { "binding": "DB", "database_name": "rifa", "database_id": "1b9c6bdd-0dff-4f6a-9bcf-e4d170e66711" }
   ],
