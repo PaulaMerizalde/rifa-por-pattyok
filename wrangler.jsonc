@@ -6,5 +6,6 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "rifa", "database_id": "1b9c6bdd-0dff-4f6a-9bcf-e4d170e66711" }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "keep_vars": true
 }
