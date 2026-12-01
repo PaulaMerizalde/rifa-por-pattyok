@@ -7,8 +7,10 @@ export async function onRequest({ request, env, params }) {
     const clave = 'a:' + ipDe(request);
     if ((await cuentaIntentos(env, clave, 15 * 60_000)) >= 8)
       return json({ error: 'Demasiados intentos con clave incorrecta. Espera 15 minutos.' }, 429);
-    if (!env.ADMIN_PASSWORD || String(env.ADMIN_PASSWORD).length < 8)
-      return json({ error: 'Falta configurar la clave ADMIN_PASSWORD (mínimo 8 caracteres) en Cloudflare.' }, 503);
+    if (!env.ADMIN_PASSWORD)
+      return json({ error: 'Cloudflare no está entregando la clave ADMIN_PASSWORD a la página. Revisa que esté en Settings → Variables and Secrets (no en Builds) y que hayas tocado Deploy.' }, 503);
+    if (String(env.ADMIN_PASSWORD).length < 8)
+      return json({ error: 'La clave ADMIN_PASSWORD que pusiste en Cloudflare es muy corta: debe tener mínimo 8 caracteres. Cámbiala con «Rotate».' }, 503);
     if (!claveCorrecta(request, env)) {
       await registrarIntento(env, clave);
       return json({ error: 'Clave incorrecta.' }, 401);
