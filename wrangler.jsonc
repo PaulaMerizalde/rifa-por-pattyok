@@ -1,5 +1,5 @@
 {
-  "name": "rifa-por-patty",
+  "name": "rifa-por-pattyok",
   "main": "worker.js",
   "compatibility_date": "2025-07-01",
   "assets": { "directory": "./rifa-por-patty/public", "binding": "ASSETS" },
