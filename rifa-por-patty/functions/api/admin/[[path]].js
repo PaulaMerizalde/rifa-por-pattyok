@@ -1,5 +1,5 @@
 // /api/admin/* — solo con la clave de administración (variable secreta ADMIN_PASSWORD).
-import { init, json, CFG, limpiar, numerosValidos, claveCorrecta, cuentaIntentos, registrarIntento, ipDe } from '../../../lib/db.js';
+import { init, json, CFG, limpiar, numerosValidos, claveCorrecta, claveConfigurada, cuentaIntentos, registrarIntento, ipDe } from '../../../lib/db.js';
 
 export async function onRequest({ request, env, params }) {
   try {
@@ -7,11 +7,9 @@ export async function onRequest({ request, env, params }) {
     const clave = 'a:' + ipDe(request);
     if ((await cuentaIntentos(env, clave, 15 * 60_000)) >= 8)
       return json({ error: 'Demasiados intentos con clave incorrecta. Espera 15 minutos.' }, 429);
-    if (!env.ADMIN_PASSWORD)
-      return json({ error: 'Cloudflare no está entregando la clave ADMIN_PASSWORD a la página. Revisa que esté en Settings → Variables and Secrets (no en Builds) y que hayas tocado Deploy.' }, 503);
-    if (String(env.ADMIN_PASSWORD).length < 8)
-      return json({ error: 'La clave ADMIN_PASSWORD que pusiste en Cloudflare es muy corta: debe tener mínimo 8 caracteres. Cámbiala con «Rotate».' }, 503);
-    if (!claveCorrecta(request, env)) {
+    if (!claveConfigurada(env))
+      return json({ error: 'Falta configurar la clave del panel.' }, 503);
+    if (!(await claveCorrecta(request, env))) {
       await registrarIntento(env, clave);
       return json({ error: 'Clave incorrecta.' }, 401);
     }

@@ -7,5 +7,6 @@
     { "binding": "DB", "database_name": "rifa", "database_id": "1b9c6bdd-0dff-4f6a-9bcf-e4d170e66711" }
   ],
   "observability": { "enabled": true },
-  "keep_vars": true
+  "keep_vars": true,
+  "vars": { "ADMIN_HASH": "0ec6bec12884c5a4e3516e31b0823881cbb145ccabfe75a08fa66f66cc6c9817" }
 }

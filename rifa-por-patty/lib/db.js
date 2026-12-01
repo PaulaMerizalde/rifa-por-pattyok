@@ -64,13 +64,25 @@ export async function registrarIntento(env, clave) {
   ]);
 }
 
-export function claveCorrecta(request, env) {
-  const p = String(env.ADMIN_PASSWORD || '');
-  const k = request.headers.get('x-admin-key') || '';
-  if (p.length < 8 || k.length !== p.length) return false;
+export const claveConfigurada = (env) => !!(env.ADMIN_HASH || env.ADMIN_PASSWORD);
+
+function iguales(a, b) {
+  if (a.length !== b.length) return false;
   let d = 0;
-  for (let i = 0; i < p.length; i++) d |= k.charCodeAt(i) ^ p.charCodeAt(i);
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return d === 0;
+}
+
+// Acepta la clave si coincide con ADMIN_PASSWORD (secreto) o con el hash ADMIN_HASH (SHA-256).
+export async function claveCorrecta(request, env) {
+  const k = request.headers.get('x-admin-key') || '';
+  if (!k) return false;
+  if (env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).length >= 8 && iguales(k, String(env.ADMIN_PASSWORD))) return true;
+  if (env.ADMIN_HASH) {
+    const h = await sha(new TextEncoder().encode(k));
+    if (iguales(h, String(env.ADMIN_HASH).toLowerCase())) return true;
+  }
+  return false;
 }
 
 export const ipDe = (request) => request.headers.get('cf-connecting-ip') || 'local';
