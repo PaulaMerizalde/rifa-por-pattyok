@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rifa solidaria por Patty</title>
+<meta name="description" content="Rifa solidaria por Patty: boletos de $1, 7 premios, sorteo el 12 de diciembre. Cada aporte ayuda a costear su tratamiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, claro y directo; una sola historia y un solo camino de compra, pensado para personas mayores.
+   IDEA: afiche de campaña rosa con un talonario de 1000 números: elegir, pagar, enviar.
+   PICTURE: el lazo-corazón en el encabezado, las fotos de los premios y el tablero de números.
+   COLOUR and TYPE: rosa intenso con contraste alto, rosa claro de fondo, lazo lila; Montserrat, texto de 18 px.
+   LAYOUT: encabezado con una acción principal, 3 pasos, premios, números, meta y compartir, sorteo, preguntas; una sola barra fija que cambia según lo elegido. */
+:root{color-scheme:light;--bg:#fff3f7;--ink:#3d1228;--mute:#6e4458;--pink:#b81f5c;--pink2:#9b1549;--soft:#ffe1ec;--line:#f3c4d6;--wa:#15803d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(34px,5vw,56px)}
+h1{font-size:clamp(38px,7vw,66px);font-weight:800;line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,36px);font-weight:800;line-height:1.1;margin:0 0 8px;color:var(--pink);text-wrap:balance}
+.sub{margin:0 0 20px;color:var(--mute)}
+a{color:var(--pink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 24px;border-radius:99px;border:0;font:800 19px Montserrat,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn svg{width:24px;height:24px;flex:none}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #ffb703;outline-offset:3px}
+.wa{background:var(--wa);color:#fff}.pk{background:var(--pink);color:#fff}.wh{background:#fff;color:var(--pink2)}
+.ol{background:#fff;color:var(--pink2);border:2px solid var(--pink)}
+
+/* encabezado */
+.hero{background:linear-gradient(165deg,#c8306a 0%,#b81f5c 55%,#9b1549 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;padding-block:clamp(30px,5vw,56px)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 12px;border-radius:99px;background:#fff;color:var(--pink);font-weight:800;font-size:15px;margin:0 0 16px;white-space:nowrap}
+.lead{font-size:clamp(19px,2.2vw,22px);line-height:1.55;margin:16px 0 0;max-width:34em}.lead b{font-weight:800}
+.facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:24px 0 0}
+.price{background:#fff;color:var(--pink2);border-radius:18px;padding:8px 18px;font-weight:800;font-size:30px;line-height:1.1}
+.price small{display:block;font-size:14px;font-weight:700;color:var(--mute)}
+.chip{padding:8px 14px;border-radius:14px;background:rgb(255 255 255/.16);font-weight:700;font-size:17px;line-height:1.3}
+.social{margin:18px 0 0;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.social svg{flex:none}
+.hero .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.hero .cta .btn{min-width:min(100%,300px)}
+.help{color:#fff;font-weight:700;font-size:17px;background:none;border:0;padding:8px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-family:inherit}
+.heart{width:clamp(110px,17vw,200px);height:auto;filter:drop-shadow(0 10px 20px rgb(60 0 30/.35))}
+
+/* pasos */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:22px}
+.steps b{display:block;font-size:18px;line-height:1.25}.steps span{font-size:16px;color:var(--mute);line-height:1.35;display:block}
+.rule{margin:14px 0 0;background:var(--soft);border-radius:16px;padding:12px 18px;font-size:17px}
+
+/* premios */
+#pzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.pz{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 30px -22px rgb(155 21 73/.6);display:flex;flex-direction:column}
+.pz .img{aspect-ratio:4/3;background:#fff}.pz .img img{width:100%;height:100%;display:block;object-fit:cover}
+.pz .img img.ct{object-fit:contain}
+.pz .tx{padding:14px 18px 18px;flex:1}.pz .n{font-size:15px;font-weight:800;color:var(--pink)}
+.pz h3{margin:2px 0 4px;font-size:21px;font-weight:800;line-height:1.2}.pz p{margin:0;font-size:17px;line-height:1.45}
+.ref{font-size:15px;color:var(--mute);margin:12px 0 0}
+.pznav{display:none}
+
+/* números */
+.hund{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.hund button{flex:none;min-height:56px;min-width:84px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 17px Montserrat,sans-serif;cursor:pointer;line-height:1.15}
+.hund button small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.hund button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}.hund button[aria-selected=true] small{color:#ffe1ec}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:6px 0 12px}
+.tools input{min-height:56px;border-radius:14px;border:2px solid var(--line);padding:8px 16px;font:700 18px Montserrat,sans-serif;color:var(--ink);background:#fff;width:100%}
+.tools button{min-height:56px}
+.nmsg{min-height:26px;margin:0 0 6px;font-weight:700;color:var(--pink2);font-size:17px}
+.nleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.nleg i{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.nb{min-height:48px;border-radius:10px;border:2px dashed #eeaac4;background:#fff;color:var(--ink);font:800 16px Montserrat,sans-serif;cursor:pointer;padding:0}
+.nb:hover{background:var(--soft)}
+.nb[aria-pressed=true]{background:var(--pink);border:2px solid var(--pink);color:#fff}
+.nb.ap{background:#fff4d1;border:2px solid #f1d27a;color:#7a5a00;cursor:not-allowed}
+.nb.ve{background:#efe3e8;border:2px solid #efe3e8;color:#9b8590;text-decoration:line-through;cursor:not-allowed}
+.nb.flash{animation:fl 1s ease 2}@keyframes fl{50%{box-shadow:0 0 0 5px #ffb703}}
+.upd{font-size:15px;color:var(--mute);margin:12px 0 0}
+
+/* meta y compartir */
+.goal{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,28px);display:grid;gap:16px}
+.track{position:relative;height:24px;border-radius:99px;background:var(--soft);margin-right:30px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#f07aa6,#b81f5c);min-width:24px;transition:width 1.2s ease}
+.end{position:absolute;right:-30px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--pink);display:grid;place-items:center}
+.labels{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:16px}.labels span:last-child{color:var(--pink2);text-align:right}
+.share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--soft);border-radius:18px;padding:16px 18px}
+.share p{margin:0;font-weight:700;max-width:30em}
+
+/* sorteo */
+.draw{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px)}
+.draw dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.draw dt{font-weight:700;color:var(--pink);font-size:16px;padding-top:2px}.draw dd{margin:0;font-weight:700}
+.res{margin-top:16px;background:var(--soft);border-radius:16px;padding:14px 18px}
+
+/* preguntas */
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:16px 54px 16px 20px;font-weight:800;font-size:18px;position:relative;min-height:58px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:10px;font-size:30px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 20px 18px}
+footer{text-align:center;color:var(--mute);font-size:16px;padding:24px 18px 10px}
+
+/* barra fija */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgb(255 255 255/.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgb(155 21 73/.4);padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom))}
+.dock .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.dock .btn{min-height:62px;width:100%;font-size:18px;padding:8px 16px;line-height:1.2}
+.dock .btn small{display:block;font-size:14px;font-weight:700;opacity:.92}
+.dock .hb{background:var(--soft);color:var(--pink2);min-width:120px}
+
+/* ventanas */
+.md{position:fixed;inset:0;z-index:9;background:rgb(40 0 20/.55);display:grid;place-items:center;padding:14px}.md[hidden]{display:none}
+.mb{background:#fff;border-radius:26px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:24px 20px 20px;position:relative}
+.mb h3{margin:0 50px 8px 0;font-size:24px;font-weight:800;color:var(--pink)}
+.x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);color:var(--pink2);font:800 26px/1 Montserrat,sans-serif;cursor:pointer}
+.sum{background:var(--soft);border-radius:16px;padding:12px 16px;margin:6px 0 4px;font-weight:700}.sum b{font-size:22px;color:var(--pink2)}
+.paso{font-weight:800;color:var(--pink);font-size:15px;margin:18px 0 6px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}.row .k{color:var(--mute);font-weight:600;font-size:16px;width:100%}.row .v{font-weight:800;font-size:19px;overflow-wrap:anywhere}.row .v.acct{font-size:26px;color:var(--pink2)}
+.copy{min-height:46px;padding:6px 18px;border-radius:99px;border:2px solid var(--pink);background:#fff;color:var(--pink2);font:800 16px Montserrat,sans-serif;cursor:pointer}
+.copy.ok{background:var(--pink);color:#fff}
+.alt{margin-top:12px;border:2px solid #d9c8ec;border-radius:16px}.alt summary{font-size:17px;color:#4b1f7a;min-height:54px;padding:14px 50px 14px 16px}.alt summary::after{color:#4b1f7a}
+.alt img{display:block;width:min(100%,250px);margin:0 auto 8px;border-radius:14px;border:1px solid #e6dcf2}
+.alt ol{margin:0;padding:0 16px 14px 36px;font-size:17px}
+.mb .full{width:100%;margin-top:8px}
+.telbig{display:block;font-size:clamp(32px,9vw,40px);font-weight:800;text-align:center;margin:6px 0 14px;letter-spacing:.02em}
+.ctr{text-align:center}
+.lab{display:block;font-weight:700;margin:10px 0 6px}
+.inp{display:block;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--line);padding:8px 16px;font:700 18px Montserrat,sans-serif;color:var(--ink);background:#fff}
+.up{position:relative;display:block;border:2px dashed var(--pink);border-radius:16px;padding:18px;text-align:center;background:#fff7fa;cursor:pointer}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.up img{display:block;max-width:100%;max-height:260px;margin:12px auto 0;border-radius:10px}
+.up:focus-within{outline:4px solid #ffb703;outline-offset:3px}
+.err{min-height:0;margin:8px 0 0;color:var(--pink2);font-weight:700}
+.okc{width:84px;height:84px;margin:6px auto 12px;border-radius:50%;background:var(--wa);color:#fff;font-size:48px;font-weight:800;display:grid;place-items:center}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:12px 14px}}
+@media(max-width:640px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}.heart{position:absolute;top:18px;right:14px;width:60px}.pill{font-size:14px;margin-right:64px}
+.hero .cta .btn{width:100%}
+#pzgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 12px;scrollbar-width:none}
+#pzgrid::-webkit-scrollbar{display:none}#pzgrid .pz{flex:0 0 86%;scroll-snap-align:center;scroll-snap-stop:always}
+.pznav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.pznav button{width:54px;height:54px;border-radius:50%;border:2px solid var(--pink);background:#fff;color:var(--pink2);font:800 26px/1 Montserrat,sans-serif;cursor:pointer;flex:none}
+.pznav button:disabled{opacity:.35}.pznav .c{text-align:center;font-weight:800;font-size:17px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--pink);width:20px;border-radius:99px}
+.nums{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.nb{min-height:52px;font-size:18px}
+.draw dl{grid-template-columns:minmax(0,1fr);gap:2px}.draw dd{margin-bottom:10px}
+.dock .hb{min-width:96px}
+}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}.nb.flash{animation:none;box-shadow:0 0 0 5px #ffb703}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="pill"><svg viewBox="0 0 24 32" width="15" height="20" aria-hidden="true"><path d="M12 1.5c-3.4 0-5.3 2.5-5.3 5.3 0 2.7 1.7 5.4 3.6 7.9L3.8 26.2l3.5 2.1 4.7-8.3 4.7 8.3 3.5-2.1-6.5-11.5c1.9-2.5 3.6-5.2 3.6-7.9 0-2.8-1.9-5.3-5.3-5.3zm0 3.1c1.2 0 2.1.8 2.1 2.2 0 1.4-.9 3.2-2.1 5-1.2-1.8-2.1-3.6-2.1-5 0-1.4.9-2.2 2.1-2.2z" fill="#9b7fd4"/></svg>Ayúdanos a vencer el cáncer</p>
+      <h1>Rifa solidaria por Patty</h1>
+      <p class="lead">Cada aporte nos ayuda a costear el tratamiento de Patricia, que padece cáncer del sistema linfático. <b>Un boleto equivale a una dosis de esperanza.</b></p>
+      <div class="facts"><div class="price"><small>Cada boleto</small>$1</div><span class="chip">7 premios</span><span class="chip">Sorteo: 12 de diciembre</span></div>
+      <p class="social" id="social"></p>
+      <div class="cta"><a class="btn wh" href="#numeros">Elegir mis números</a><button class="help" type="button" data-help>¿Necesitas ayuda? Llama a Fernanda</button></div>
+    </div>
+    <svg class="heart" viewBox="0 0 200 230" aria-hidden="true">
+      <path d="M100 150 C 60 105 22 82 26 46 C 30 14 72 6 100 44" fill="none" stroke="#d7c6ff" stroke-width="26" stroke-linecap="round"/>
+      <path d="M100 150 L 150 222" fill="none" stroke="#d7c6ff" stroke-width="26"/>
+      <path d="M100 44 C 128 6 170 14 174 46 C 178 82 140 105 100 150 L 50 222" fill="none" stroke="#e6dbff" stroke-width="26"/>
+      <path d="M100 44 C 128 6 170 14 174 46" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round" transform="translate(0 -6)"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="wrap" style="padding-top:clamp(26px,4vw,40px)" aria-labelledby="ct">
+  <h2 id="ct">Así de fácil</h2>
+  <ol class="steps">
+    <li><div><b>Elige tus números</b><span>En el tablero de abajo.</span></div></li>
+    <li><div><b>Paga $1 por número</b><span>Por transferencia o DeUna.</span></div></li>
+    <li><div><b>Sube tu comprobante</b><span>Aquí mismo, desde tu celular.</span></div></li>
+  </ol>
+  <p class="rule">Tu número queda <b>apartado</b> apenas envías tu comprobante aquí, y <b>confirmado</b> cuando vemos el pago en la cuenta.</p>
+</section>
+
+<section class="band wrap" id="premios" aria-labelledby="pt">
+  <h2 id="pt">Los 7 premios</h2>
+  <p class="sub">Hay un sorteo por cada premio. Cada número puede ganar un solo premio.</p>
+  <div id="pzgrid" tabindex="0" aria-label="Premios, desliza para ver cada uno"></div>
+  <div class="pznav"><button type="button" id="pzp" aria-label="Premio anterior">‹</button><div class="c"><span id="pzc"></span><div class="dots" id="pzd"></div></div><button type="button" id="pzn" aria-label="Premio siguiente">›</button></div>
+  <p class="ref">Fotos referenciales.</p>
+</section>
+
+<section class="wrap" id="numeros" aria-labelledby="nt" style="padding-bottom:clamp(34px,5vw,56px)">
+  <h2 id="nt">Elige tus números</h2>
+  <p class="sub" style="margin-bottom:12px">Hay 1000 números, del 000 al 999. Escoge un grupo, búscalo o deja que el azar elija por ti.</p>
+  <div class="hund" id="hund" role="tablist" aria-label="Grupos de números"></div>
+  <div class="tools"><input id="nq" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Busca un número" aria-label="Buscar número"><button class="btn ol" type="button" id="nrand">Al azar</button></div>
+  <p class="nmsg" id="nmsg" aria-live="polite"></p>
+  <div class="nleg"><span><i style="background:#fff;border:2px dashed #eeaac4"></i>Disponible</span><span><i style="background:var(--pink)"></i>Elegido</span><span><i style="background:#fff4d1;border:2px solid #f1d27a"></i>Apartado</span><span><i style="background:#efe3e8"></i>Vendido</span></div>
+  <div class="nums" id="nums" aria-label="Números"></div>
+  <p class="upd" id="upd"></p>
+</section>
+
+<section class="wrap" aria-labelledby="gt">
+  <div class="goal">
+    <div><h2 id="gt" style="margin-bottom:4px">Nuestra meta</h2><p style="margin:0;color:var(--mute)">Cada boleto nos acerca a cubrir el tratamiento de Patricia.</p></div>
+    <div class="track" role="progressbar" aria-label="Avance de la rifa" aria-valuemin="0" aria-valuemax="100" id="gbar"><div class="fill" id="gfill" style="width:0"></div><div class="end" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="#b81f5c" d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg></div></div>
+    <div class="labels"><span>Empezamos juntos</span><span>Su tratamiento</span></div>
+    <div class="share"><p>¿Ya participaste? Comparte la rifa con tu familia y amigos. Cada persona que se suma cuenta.</p><a class="btn wa" data-share href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Compartir por WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="band wrap" id="sorteo" aria-labelledby="st">
+  <h2 id="st">El sorteo</h2>
+  <div class="draw">
+    <dl>
+      <dt>Fecha</dt><dd>12 de diciembre</dd>
+      <dt>Cómo</dt><dd>Un sorteo por cada premio: 7 sorteos. Cada número puede ganar un solo premio.</dd>
+      <dt>Resultados</dt><dd>Se publican en esta misma página.</dd>
+      <dt>Información</dt><dd>Fernanda Pilicita · <span style="white-space:nowrap">095 882 1186</span></dd>
+    </dl>
+    <div class="res" id="res">Los números ganadores aparecerán aquí el 12 de diciembre.</div>
+  </div>
+</section>
+
+<section class="wrap" id="preguntas" aria-labelledby="ft" style="padding-bottom:20px">
+  <h2 id="ft">Preguntas frecuentes</h2>
+  <details><summary>¿Cuándo es mío el número?</summary><p>Queda apartado apenas envías tu comprobante en esta página, y nadie más puede tomarlo. Queda confirmado cuando vemos el pago en la cuenta. Si el pago no llega, el número se libera.</p></details>
+  <details><summary>¿Cómo se elige a los ganadores?</summary><p>El 12 de diciembre se hacen 7 sorteos, uno por cada premio. Los números ganadores se publican en esta página.</p></details>
+  <details><summary>¿Puedo ganar más de un premio?</summary><p>Cada número puede ganar un solo premio. Si compras varios números, cada uno participa por separado.</p></details>
+  <details><summary>¿Puedo comprar varios números?</summary><p>Sí. Elige todos los que quieras y paga $1 por cada uno en una sola transferencia.</p></details>
+  <details><summary>No sé hacer transferencias, ¿cómo compro?</summary><p>Llama a Fernanda al 095 882 1186 y te ayuda paso a paso. También puedes depositar en una agencia o agente del Banco Pichincha.</p></details>
+  <details><summary>Ya pagué, ¿cómo envío mi comprobante?</summary><p>Elige tus números, toca «Pagar» y súbelo en el paso 3. Si no puedes subirlo, envíalo por WhatsApp:<br><a class="btn wa" data-send href="#" target="_blank" rel="noopener" style="margin-top:12px">Enviar comprobante por WhatsApp</a></p></details>
+  <details><summary>¿Es seguro? ¿Quién organiza?</summary><p>La rifa la organiza la familia de Patricia, sus hijos e hijas. Todo pago va directo a una cuenta a nombre de Patricia, y Fernanda Pilicita coordina las compras y la entrega de premios.</p></details>
+  <details><summary>¿Hasta cuándo puedo comprar?</summary><p>Mientras haya números disponibles, hasta el día del sorteo, el 12 de diciembre.</p></details>
+  <details><summary>¿Cómo se entregan los premios?</summary><p>Después del sorteo, Fernanda se comunica con cada ganador para coordinar la entrega.</p></details>
+</section>
+</main>
+<footer>Organizan sus hijos e hijas. Gracias por ser parte de la esperanza de Patty.</footer>
+
+<nav class="dock" aria-label="Acciones">
+  <div class="in"><a class="btn pk" id="dmain" href="#numeros">Elegir mis números</a><button class="btn hb" type="button" data-help>Ayuda</button></div>
+</nav>
+
+<div class="md" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="payt">
+  <div class="mb"><button class="x" type="button" data-close aria-label="Cerrar">×</button>
+   <div id="payform">
+    <h3 id="payt">Paga tus números</h3>
+    <div class="sum"><span id="paynums"></span><br>Total a pagar: <b id="paytot"></b></div>
+    <p class="paso">1 · Tus datos</p>
+    <label class="lab" for="payname">Tu nombre y apellido</label>
+    <input class="inp" id="payname" autocomplete="name" placeholder="Ej. María López">
+    <label class="lab" for="paytel">Tu celular <span style="font-weight:600;color:var(--mute)">(para avisarte si ganas)</span></label>
+    <input class="inp" id="paytel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 099 123 4567">
+    <p class="paso">2 · Transfiere o deposita</p>
+    <div class="row"><span class="k">Banco</span><span class="v">Banco Pichincha · Ahorros</span></div>
+    <div class="row"><span class="k">Número de cuenta</span><span class="v acct">2211357451</span><button class="copy" type="button" data-copy="2211357451">Copiar</button></div>
+    <div class="row"><span class="k">A nombre de</span><span class="v">Patricia Merizalde</span><button class="copy" type="button" data-copy="Patricia Merizalde">Copiar</button></div>
+    <div class="row"><span class="k">Cédula (te la puede pedir tu banco)</span><span class="v">1706919964</span><button class="copy" type="button" data-copy="1706919964">Copiar</button></div>
+    <details class="alt"><summary>¿Prefieres pagar con DeUna?</summary>
+      <img src="fotos/deuna-qr.png" alt="Código QR de DeUna a nombre de Merizalde Guerra Patricia Yolanda" loading="lazy">
+      <ol><li>En DeUna escoge <b>pagar a QR</b> y escanea.</li><li>Verifica el nombre <b>Merizalde Guerra Patricia Yolanda</b>.</li><li>Ingresa el total y paga.</li></ol>
+      <p class="ref" style="padding:0 16px 14px;margin:0">Desde el mismo celular no se puede escanear: muestra este código en otra pantalla.</p>
+    </details>
+    <p class="paso">3 · Sube tu comprobante</p>
+    <label class="up" id="upl"><input type="file" id="payfile" accept="image/*,application/pdf"><span id="upt"><b>Toca aquí para subir la foto o captura</b><br><span style="font-size:15px;color:var(--mute)">del comprobante de pago</span></span><img id="upimg" alt="Vista previa del comprobante" hidden></label>
+    <p id="payerr" class="err" aria-live="polite"></p>
+    <button class="btn pk full" type="button" id="paysend">Enviar y apartar mis números</button>
+    <p class="ref" style="text-align:center">¿No puedes subir la foto? <a href="#" id="paywa" target="_blank" rel="noopener">Envíala por WhatsApp a Fernanda</a>.</p>
+   </div>
+   <div id="payok" hidden class="ctr">
+    <div class="okc" aria-hidden="true">✓</div>
+    <h3 id="okt" style="margin:0 0 8px">¡Listo!</h3>
+    <p id="okmsg" style="margin:0 0 6px"></p>
+    <p style="margin:0 0 16px;color:var(--mute)">Fernanda confirmará tu pago. Guarda tu comprobante hasta el sorteo.</p>
+    <a class="btn wa full" data-share href="#" target="_blank" rel="noopener">Compartir la rifa por WhatsApp</a>
+    <button class="btn ol full" type="button" data-close>Cerrar</button>
+   </div>
+  </div>
+</div>
+
+<div class="md" id="helpm" hidden role="dialog" aria-modal="true" aria-labelledby="helpt">
+  <div class="mb ctr"><button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <h3 id="helpt" style="margin-right:0">Te ayuda Fernanda</h3>
+    <p style="margin:0">Llama o escribe a este número:</p>
+    <span class="telbig">095 882 1186</span>
+    <a class="btn pk full" href="tel:0958821186" target="_blank" rel="noopener">Llamar</a>
+    <a class="btn wa full" data-chat href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <button class="btn ol full" type="button" data-copy="0958821186">Copiar número</button>
+  </div>
+</div>
+
+<script>
+{
+/* ===== Configuración ===== */
+const C={wa:'593958821186',precio:1};
+const P=[
+ {nombre:'Look Esperanza',que:'Conjunto de ropa para mujer, cómodo y con estilo.',img:'fotos/ropa.jpg'},
+ {nombre:'Gran Mesa Familiar I',que:'Vajilla de porcelana fina de 16 piezas para 4 personas.',img:'fotos/mesa16.jpg'},
+ {nombre:'Gran Mesa Familiar II',que:'Vajilla de porcelana fina de 16 piezas para 4 personas.',img:'fotos/mesa16.jpg'},
+ {nombre:'Café con Fuerza',que:'Tetera silbadora de acero inoxidable para estufa.',img:'fotos/tetera.jpg',ct:1},
+ {nombre:'Mesa para Compartir I',que:'Vajilla de 12 piezas para 4 personas.',img:'fotos/compartir12.jpg'},
+ {nombre:'Mesa para Compartir II',que:'Vajilla de 12 piezas para 4 personas.',img:'fotos/compartir12.jpg'},
+ {nombre:'Brindis por la Vida',que:'Set de jarras cerveceras de vidrio.',img:'fotos/vasos.jpg'}];
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R={desde:0,cantidad:1000};
+const W=3,pad=n=>String(n).padStart(W,'0');
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
+const wa=t=>'https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);
+let ap=new Set(),ve=new Set(),cargado=false;const sel=new Set();
+const taken=n=>ap.has(n)||ve.has(n);
+const URL0=location.origin+'/';
+
+/* compartir y WhatsApp */
+const shareTxt=`Te invito a la Rifa solidaria por Patty. Cada boleto cuesta $1 y ayuda a costear su tratamiento. Hay 7 premios y el sorteo es el 12 de diciembre. Elige tu número aquí: ${URL0}`;
+for(const a of document.querySelectorAll('[data-share]'))a.href='https://wa.me/?text='+encodeURIComponent(shareTxt);
+for(const a of document.querySelectorAll('[data-send]'))a.href=wa('Hola Fernanda, ya realicé mi aporte para la rifa por Patty.\nMis números son: \nMi nombre es: ');
+for(const a of document.querySelectorAll('[data-chat]'))a.href=wa('Hola Fernanda, necesito ayuda con la rifa por Patty.');
+
+/* premios */
+const g=$('pzgrid');
+g.innerHTML=P.map((p,i)=>`<article class="pz"><div class="img"><img src="${esc(p.img)}" alt="${esc(p.que)}" loading="lazy"${p.ct?' class="ct"':''}></div><div class="tx"><span class="n">Premio ${i+1}</span><h3>${esc(p.nombre)}</h3><p>${esc(p.que)}</p></div></article>`).join('');
+{const dots=$('pzd');let cur=0;dots.innerHTML=P.map(()=>'<i></i>').join('');
+ const mark=i=>{cur=i;$('pzc').textContent=`Premio ${i+1} de ${P.length}`;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));$('pzp').disabled=i===0;$('pzn').disabled=i===P.length-1};
+ const go=i=>{const c=g.children[Math.max(0,Math.min(P.length-1,i))];if(c)g.scrollTo({left:c.offsetLeft-(g.clientWidth-c.clientWidth)/2,behavior:'smooth'})};
+ let t;g.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const mid=g.scrollLeft+g.clientWidth/2;let b=0,bd=1e9;[...g.children].forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(d<bd){bd=d;b=k}});mark(b)},60)},{passive:true});
+ $('pzp').onclick=()=>go(cur-1);$('pzn').onclick=()=>go(cur+1);
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});mark(0)}
+
+/* números */
+const groups=Math.ceil(R.cantidad/100);let grp=0;
+const freeIn=k=>{let f=0;for(let n=R.desde+k*100;n<Math.min(R.desde+R.cantidad,R.desde+k*100+100);n++)if(!taken(n))f++;return f};
+function renderHund(){$('hund').innerHTML=Array.from({length:groups},(_,k)=>{const a=R.desde+k*100,b=Math.min(a+99,R.desde+R.cantidad-1);return `<button type="button" role="tab" aria-selected="${k===grp}" data-g="${k}">${pad(a)}–${pad(b)}<small>${cargado?freeIn(k)+' libres':'…'}</small></button>`}).join('')}
+function renderNums(){let h='';const a=R.desde+grp*100,b=Math.min(a+100,R.desde+R.cantidad);
+  for(let n=a;n<b;n++){const v=ve.has(n),p=!v&&ap.has(n);h+=`<button type="button" class="nb${v?' ve':p?' ap':''}" data-n="${n}" aria-pressed="${sel.has(n)}" aria-label="Número ${pad(n)}${v?', vendido':p?', apartado':''}">${pad(n)}</button>`}
+  $('nums').innerHTML=h}
+function showGroup(k,focusTab){grp=k;renderHund();renderNums();if(focusTab){const t=$('hund').children[k];t&&t.scrollIntoView({block:'nearest',inline:'center'})}}
+$('hund').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){showGroup(+b.dataset.g,true);msg('')}});
+const msg=t=>{$('nmsg').textContent=t};
+function toggle(n){if(sel.has(n))sel.delete(n);else sel.add(n);const b=document.querySelector(`.nb[data-n="${n}"]`);if(b)b.setAttribute('aria-pressed',sel.has(n));updDock()}
+$('nums').addEventListener('click',e=>{const b=e.target.closest('.nb');if(!b)return;const n=+b.dataset.n;
+  if(ve.has(n))return msg(`El ${pad(n)} ya está vendido. Elige otro.`);if(ap.has(n))return msg(`El ${pad(n)} está apartado. Elige otro.`);
+  toggle(n);msg(sel.has(n)?`Elegiste el ${pad(n)}.`:`Quitaste el ${pad(n)}.`)});
+function flash(n){showGroup(Math.floor((n-R.desde)/100),true);const b=document.querySelector(`.nb[data-n="${n}"]`);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}}
+$('nq').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,W);e.target.value=v;if(v.length<W)return;const n=+v;
+  flash(n);if(ve.has(n))msg(`El ${pad(n)} ya está vendido. Prueba otro.`);else if(ap.has(n))msg(`El ${pad(n)} está apartado. Prueba otro.`);else if(sel.has(n))msg(`El ${pad(n)} ya está elegido.`);else{toggle(n);msg(`¡Listo! Elegiste el ${pad(n)}.`)}
+  e.target.value=''});
+$('nrand').onclick=()=>{const free=[];for(let n=R.desde;n<R.desde+R.cantidad;n++)if(!taken(n)&&!sel.has(n))free.push(n);
+  if(!free.length)return msg('No quedan números libres.');const n=free[Math.floor(Math.random()*free.length)];flash(n);toggle(n);msg(`El azar eligió el ${pad(n)}.`)};
+
+/* datos en vivo */
+const svgH='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>';
+function aplicar(d){
+  ap=new Set((d.apartados||[]).map(Number));ve=new Set((d.vendidos||[]).map(Number));cargado=true;
+  let quit=[];for(const n of [...sel])if(taken(n)){sel.delete(n);quit.push(n)}
+  if(quit.length)msg(`Otra persona apartó ${quit.length===1?'el '+pad(quit[0]):'los '+quit.map(pad).join(', ')} hace un momento. Elige otro.`);
+  renderHund();renderNums();updDock();
+  const np=Number(d.personas)||0;$('social').innerHTML=svgH+'<span></span>';
+  $('social').lastChild.textContent=np>=2?`Ya se sumaron ${np} personas. ¡Gracias!`:np===1?'Ya se sumó la primera persona. ¡Gracias!':'Sé de las primeras personas en sumarte.';
+  const pc=Math.min(100,(ap.size+ve.size)/R.cantidad*100);$('gbar').setAttribute('aria-valuenow',Math.round(pc));$('gfill').style.width=Math.max(pc,5)+'%';
+  const libres=R.cantidad-ap.size-ve.size;$('upd').textContent=`Quedan ${libres} de ${R.cantidad} números. La lista se actualiza sola.`;
+  const G=Array.isArray(d.ganadores)?d.ganadores:[];
+  if(G.some(v=>v!==''&&v!=null)){$('res').innerHTML='<b style="font-size:21px;color:var(--pink2)">¡Ganadores!</b><ul style="margin:8px 0 0;padding-left:22px">'+P.map((p,i)=>G[i]!==''&&G[i]!=null?`<li>${esc(p.nombre)}: <b>número ${esc(pad(G[i]))}</b></li>`:'').join('')+'</ul>'}
+}
+async function cargar(){try{const r=await fetch('/api/estado',{cache:'no-store'});if(!r.ok)throw 0;aplicar(await r.json())}
+  catch(_){if(!cargado)$('upd').textContent='No se pudo cargar la disponibilidad. Revisa tu conexión o llama a Fernanda.'}}
+$('social').innerHTML=svgH+'<span>Cargando…</span>';showGroup(0,false);cargar();
+setInterval(()=>{if(!document.hidden)cargar()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cargar()});
+
+/* barra fija */
+const L=()=>[...sel].sort((a,b)=>a-b).map(pad);
+function updDock(){const l=L(),m=$('dmain');
+  if(!l.length){m.textContent='Elegir mis números';m.href='#numeros';m.removeAttribute('role');return}
+  m.setAttribute('role','button');m.href='#pagar';m.textContent='';const s=document.createElement('span');s.append('Pagar '+(l.length===1?'1 número':l.length+' números'));const sm=document.createElement('small');sm.textContent=(l.length>4?l.slice(0,4).join(', ')+'…':l.join(', '))+' · '+money(l.length*C.precio);s.append(sm);m.append(s)}
+
+/* ventanas */
+let from=null;
+const open=(id,f)=>{from=f||document.activeElement;$(id).hidden=false;$(id).querySelector('[data-close]').focus()};
+const close=()=>{for(const m of document.querySelectorAll('.md'))m.hidden=true;from?.focus?.()};
+for(const b of document.querySelectorAll('[data-help]'))b.addEventListener('click',e=>open('helpm',e.currentTarget));
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+for(const m of document.querySelectorAll('.md'))m.addEventListener('click',e=>{if(e.target===m)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const old=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='¡Copiado!';b.classList.add('ok')}catch(_){b.textContent='Mantén presionado el dato para copiar'}
+  setTimeout(()=>{b.textContent=old;b.classList.remove('ok')},2000)});
+
+/* pago y comprobante */
+const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+let foto=null,h0='';
+const err=t=>{$('payerr').textContent=t};
+function setWa(){const l=L(),n=$('payname').value.trim();$('paywa').href=wa(`Hola Fernanda, ya realicé mi aporte para la rifa por Patty.\nMis números son: ${l.join(', ')}\nMi nombre es: ${n}`)}
+$('dmain').addEventListener('click',e=>{const l=L();if(!l.length)return;e.preventDefault();
+  $('payform').hidden=false;$('payok').hidden=true;
+  $('paynums').textContent=(l.length===1?'Número: ':'Números: ')+l.join(', ');$('paytot').textContent=money(l.length*C.precio);
+  if(!$('payname').value)$('payname').value=ls.get('rifaNombre');if(!$('paytel').value)$('paytel').value=ls.get('rifaTel');
+  err('');setWa();open('pay',e.currentTarget)});
+$('payname').addEventListener('input',()=>{err('');setWa();ls.set('rifaNombre',$('payname').value.trim())});
+$('paytel').addEventListener('input',()=>{err('');ls.set('rifaTel',$('paytel').value.trim())});
+const scripts={};
+const loadScript=src=>scripts[src]||(scripts[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete scripts[src];ko(new Error('red'))};document.head.append(s)}));
+async function sha(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const toJpeg=cv=>new Promise(r=>cv.toBlob(r,'image/jpeg',.82));
+async function prepararImagen(file){
+  const buf=await file.arrayBuffer();h0=await sha(buf);
+  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
+    await loadScript(PDFJS+'pdf.min.js');await loadScript(PDFJS+'pdf.worker.min.js');
+    const Lb=window.pdfjsLib;Lb.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';
+    const doc=await Lb.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise;const pg=await doc.getPage(1);
+    const v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(2.5,1400/v1.width)});
+    const cv=document.createElement('canvas');cv.width=vp.width|0;cv.height=vp.height|0;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+    await pg.render({canvasContext:cx,viewport:vp}).promise;return toJpeg(cv)}
+  const bm=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bm.width,bm.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bm,0,0,cv.width,cv.height);return toJpeg(cv)}
+$('payfile').addEventListener('change',async e=>{const f=e.target.files[0];foto=null;err('');if(!f)return;
+  $('upt').innerHTML='<b>Preparando la imagen…</b>';
+  try{foto=await prepararImagen(f);if(!foto)throw 0;const im=$('upimg');im.src=URL.createObjectURL(foto);im.hidden=false;
+    $('upt').innerHTML='<b>✓ Comprobante listo</b><br><span style="font-size:15px;color:var(--mute)">Toca para cambiarlo</span>'}
+  catch(_){foto=null;$('upimg').hidden=true;$('upt').innerHTML='<b>Toca aquí para subir la foto o captura</b>';err('No se pudo leer ese archivo. Prueba con una captura de pantalla del comprobante.')}});
+$('paysend').addEventListener('click',async()=>{
+  const nombre=$('payname').value.trim(),tel=$('paytel').value.trim(),l=[...sel].sort((a,b)=>a-b);
+  if(nombre.length<3){err('Escribe tu nombre y apellido.');return $('payname').focus()}
+  if(tel.replace(/\D/g,'').length<9){err('Escribe tu número de celular.');return $('paytel').focus()}
+  if(!l.length){err('No tienes números elegidos.');return}
+  if(!foto){err('Sube la foto o captura de tu comprobante.');return $('payfile').focus()}
+  const b=$('paysend');b.disabled=true;b.textContent='Enviando…';err('');
+  try{const fd=new FormData();fd.append('nombre',nombre);fd.append('telefono',tel);fd.append('numeros',JSON.stringify(l));fd.append('h0',h0);fd.append('comprobante',foto,'comprobante.jpg');
+    const r=await fetch('/api/pedido',{method:'POST',body:fd});const d=await r.json().catch(()=>({}));
+    if(!r.ok){if(Array.isArray(d.ocupados)&&d.ocupados.length){for(const n of d.ocupados){sel.delete(Number(n))}await cargar();
+        const l2=L();$('paynums').textContent=l2.length?(l2.length===1?'Número: ':'Números: ')+l2.join(', '):'Ya no tienes números elegidos';$('paytot').textContent=money(l2.length*C.precio);}
+      err(d.error||'No se pudo enviar. Intenta de nuevo.');return}
+    const nums=(d.numeros||l).map(pad);
+    $('okt').textContent=`¡Listo, ${nombre.split(' ')[0]}!`;
+    $('okmsg').textContent=(nums.length===1?'Tu número ':'Tus números ')+nums.join(', ')+(nums.length===1?' quedó apartado.':' quedaron apartados.');
+    $('payform').hidden=true;$('payok').hidden=false;$('payok').scrollIntoView?.();
+    sel.clear();foto=null;$('payfile').value='';$('upimg').hidden=true;$('upt').innerHTML='<b>Toca aquí para subir la foto o captura</b><br><span style="font-size:15px;color:var(--mute)">del comprobante de pago</span>';
+    msg('');cargar()}
+  catch(_){err('No hay conexión. Intenta de nuevo en un momento.')}
+  finally{b.disabled=false;b.textContent='Enviar y apartar mis números'}});
+}
+
+</script>
+</body>
+</html>

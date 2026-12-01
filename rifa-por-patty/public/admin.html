@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Control de la rifa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo clara y rápida para confirmar pagos.
+   IDEA: una bandeja de pedidos: cada tarjeta es un pedido con su comprobante a la vista y dos botones grandes.
+   PICTURE: la foto del comprobante junto a los datos del comprador.
+   COLOUR and TYPE: rosa de la campaña en la banda, fondo rosado claro, verde para confirmar; Montserrat.
+   LAYOUT: banda con cifras, pestañas por estado, lista de pedidos; registro manual, ganadores y banco en pestañas aparte. */
+:root{color-scheme:light;--bg:#fff5f8;--ink:#3d1228;--mute:#6e4458;--pink:#b81f5c;--pink2:#9b1549;--soft:#ffe1ec;--line:#f1cddb;--ok:#15803d;--okbg:#e6f6ec;--warn:#fff4d1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(4vw,14px)}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;border:0;font-weight:800;cursor:pointer;text-decoration:none}
+.pk{background:var(--pink);color:#fff}.okb{background:var(--ok);color:#fff}.ol{background:#fff;color:var(--pink2);border:2px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+.top{background:linear-gradient(160deg,#c8306a,#9b1549);color:#fff;padding:18px 0 0}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px}
+h1{margin:0;font-size:24px;font-weight:800}
+.hd a{color:#fff;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.st{background:rgb(255 255 255/.14);border-radius:14px;padding:10px 14px}.st b{display:block;font-size:26px;line-height:1.1}.st span{font-size:13px;font-weight:600;opacity:.9}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;color:#fff;font-weight:700;padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--pink2)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:#fff;color:var(--pink2);font-size:13px}
+main{padding:18px 0 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.bar input{max-width:360px}
+.list{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px}
+.th{width:130px;height:160px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border:0;padding:0;cursor:zoom-in;color:var(--mute);font-size:13px;font-weight:700}
+.th img{width:100%;height:100%;object-fit:cover}
+.nm{font-size:19px;font-weight:800;margin:0}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.meta a{color:var(--pink2);font-weight:700}
+.tk{display:inline-block;padding:2px 8px;margin:0 4px 4px 0;border-radius:6px;background:var(--soft);font-weight:800}
+.est{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:800}
+.e-apartado{background:var(--warn);color:#7a5a00}.e-confirmado{background:var(--okbg);color:var(--ok)}.e-rechazado{background:#eee;color:#777;text-decoration:line-through}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lnk{background:none;border:0;color:var(--mute);font-weight:700;text-decoration:underline;cursor:pointer;padding:8px}
+.hint{font-size:14px;margin-top:6px;padding:6px 10px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:700}
+.hint.no{background:var(--warn);color:#7a5a00}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;max-width:720px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.msg{min-height:22px;font-weight:700;color:var(--pink2);margin:10px 0 0}
+.md{position:fixed;inset:0;background:rgb(30 0 15/.7);display:grid;place-items:center;padding:12px;z-index:9}.md[hidden]{display:none}
+.md img{max-width:100%;max-height:88vh;border-radius:12px;background:#fff}
+.md .x{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:26px;font-weight:800;color:var(--pink2);cursor:pointer}
+.dlg{background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%}
+.login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:90px minmax(0,1fr)}.th{width:90px;height:120px}.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="vlogin" class="login" hidden>
+  <h1 style="color:var(--pink)">Control de la rifa</h1>
+  <p class="meta">Ingresa la clave de administración.</p>
+  <form id="lf"><label for="lk">Clave</label><input id="lk" type="password" autocomplete="current-password"><button class="btn pk" style="width:100%;margin-top:14px">Entrar</button><p class="msg" id="lmsg" aria-live="polite"></p></form>
+</div>
+
+<div id="vapp" hidden>
+<header class="top">
+  <div class="wrap">
+    <div class="hd"><h1>Control · Rifa por Patty</h1><div><a href="/" target="_blank" rel="noopener">Ver la página pública</a> · <button class="lnk" style="color:#fff" id="salir" type="button">Salir</button></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="apartado" aria-selected="true">Por confirmar<span class="n" id="c-apartado">0</span></button>
+      <button role="tab" data-t="confirmado" aria-selected="false">Confirmados<span class="n" id="c-confirmado">0</span></button>
+      <button role="tab" data-t="rechazado" aria-selected="false">Rechazados<span class="n" id="c-rechazado">0</span></button>
+      <button role="tab" data-t="todos" aria-selected="false">Todos</button>
+      <button role="tab" data-t="manual" aria-selected="false">Registrar venta</button>
+      <button role="tab" data-t="banco" aria-selected="false">Banco</button>
+      <button role="tab" data-t="ganadores" aria-selected="false">Ganadores</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="s-lista">
+    <div class="bar"><input type="search" id="q" placeholder="Buscar nombre, celular o número" aria-label="Buscar"><button class="btn ol" type="button" id="recargar">Actualizar</button><span class="meta" id="hora"></span></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section id="s-manual" hidden>
+    <div class="box">
+      <h2 style="margin:0 0 6px;color:var(--pink)">Registrar venta</h2>
+      <p class="meta">Para compras por teléfono o WhatsApp. Puedes pegar el mensaje del comprador y se llenan los datos.</p>
+      <label for="mmsg">Mensaje de WhatsApp (opcional)</label><textarea id="mmsg" rows="3" placeholder="Pega aquí el mensaje"></textarea>
+      <div class="g2"><div><label for="mn">Nombre</label><input id="mn"></div><div><label for="mt">Celular</label><input id="mt" inputmode="tel"></div></div>
+      <label for="mnum">Números (separados por coma)</label><input id="mnum" inputmode="numeric" placeholder="Ej. 008, 042, 527">
+      <label for="mest">Estado</label><select id="mest"><option value="apartado">Apartado (pago por confirmar)</option><option value="confirmado">Confirmado (ya vi el pago)</option></select>
+      <label for="mnota">Nota (opcional)</label><input id="mnota" placeholder="Ej. pagó en efectivo">
+      <button class="btn pk" type="button" id="mgo" style="margin-top:14px">Guardar venta</button><p class="msg" id="mmsgr" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="s-banco" hidden>
+    <div class="box" style="max-width:none">
+      <h2 style="margin:0 0 6px;color:var(--pink)">Movimientos del banco</h2>
+      <p class="meta">Descarga los movimientos de tu Banca Web Pichincha en Excel o CSV y súbelos aquí. Se leen solo en tu equipo, no se guardan. Luego, en «Por confirmar», cada pedido te dice si hay un crédito del mismo valor en esas fechas.</p>
+      <input type="file" id="bfile" accept=".xls,.xlsx,.csv,.txt">
+      <p class="msg" id="bmsg" aria-live="polite"></p>
+      <div class="scroll" id="btab"></div>
+    </div>
+  </section>
+  <section id="s-ganadores" hidden>
+    <div class="box">
+      <h2 style="margin:0 0 6px;color:var(--pink)">Ganadores</h2>
+      <p class="meta">Escribe el número ganador de cada premio. Aparecen en la página pública al guardar.</p>
+      <div id="gform"></div>
+      <button class="btn pk" type="button" id="ggo" style="margin-top:14px">Guardar ganadores</button><p class="msg" id="gmsg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="md" id="vista" hidden><button class="x" type="button" id="vx" aria-label="Cerrar">×</button><img id="vimg" alt="Comprobante"></div>
+<div class="md" id="conf" hidden role="dialog" aria-modal="true" aria-labelledby="ct"><div class="dlg"><p id="ct" style="font-weight:700;margin-top:0"></p><input id="cnota" placeholder="Motivo (opcional)" hidden><div class="acts"><button class="btn ol" type="button" id="cno">Cancelar</button><button class="btn pk" type="button" id="cok">Sí</button></div></div></div>
+
+<script>
+{
+const PREMIOS=['Look Esperanza','Gran Mesa Familiar I','Gran Mesa Familiar II','Café con Fuerza','Mesa para Compartir I','Mesa para Compartir II','Brindis por la Vida'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(3,'0');
+const money=n=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(Number(n)||0);
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const fecha=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('es-EC',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+let KEY='';try{KEY=sessionStorage.getItem('rk')||''}catch(_){}
+let pedidos=[],ganadores=[],tab='apartado',creditos=[];
+const fotos=new Map();
+
+async function api(path,opt={}){const r=await fetch('/api/admin/'+path,{...opt,headers:{...(opt.headers||{}),'x-admin-key':KEY,...(opt.body?{'content-type':'application/json'}:{})}});
+  if(r.status===401){salir('Clave incorrecta.');throw new Error('401')}
+  const ct=r.headers.get('content-type')||'';if(!ct.includes('json')){if(!r.ok)throw new Error('Error '+r.status);return r}
+  const d=await r.json();if(!r.ok)throw new Error(d.error||('Error '+r.status));return d}
+function salir(m){KEY='';try{sessionStorage.removeItem('rk')}catch(_){};$('vapp').hidden=true;$('vlogin').hidden=false;$('lmsg').textContent=m||'';$('lk').focus()}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();KEY=$('lk').value;$('lmsg').textContent='Entrando…';
+  try{await api('ping');try{sessionStorage.setItem('rk',KEY)}catch(_){};$('lk').value='';$('vlogin').hidden=true;$('vapp').hidden=false;cargar()}catch(err){$('lmsg').textContent=err.message==='401'?'Clave incorrecta.':err.message}});
+$('salir').onclick=()=>salir('');
+
+async function cargar(){try{const d=await api('pedidos');pedidos=d.pedidos;ganadores=d.ganadores||[];$('hora').textContent='Actualizado '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});render()}catch(err){if(err.message!=='401')$('hora').textContent='No se pudo actualizar: '+err.message}}
+$('recargar').onclick=cargar;
+setInterval(()=>{if(!document.hidden&&KEY&&!$('vapp').hidden)cargar()},30000);
+
+function render(){
+  const by=e=>pedidos.filter(p=>p.estado===e);
+  for(const e of ['apartado','confirmado','rechazado'])$('c-'+e).textContent=by(e).length;
+  const nv=by('confirmado').reduce((a,p)=>a+p.numeros.length,0),na=by('apartado').reduce((a,p)=>a+p.numeros.length,0);
+  const S=[['Vendidos',nv],['Apartados',na],['Personas',pedidos.filter(p=>p.estado!=='rechazado').length],['Cobrado confirmado',money(by('confirmado').reduce((a,p)=>a+Number(p.total||0),0))]];
+  $('stats').innerHTML=S.map(([k,v])=>`<div class="st"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+  renderLista();renderGan();
+}
+function hint(p){if(!creditos.length||p.estado!=='apartado')return '';
+  const t=Date.parse(p.creado),c=creditos.filter(m=>Math.abs(m.monto-Number(p.total))<0.005&&(!t||Math.abs(Date.parse(m.fecha)-t)<4*864e5));
+  return c.length?`<div class="hint">En el banco hay ${c.length} crédito(s) de ${esc(money(p.total))} cerca de esa fecha${c[0].desc?': '+esc(c.slice(0,2).map(m=>m.desc).join(' · ')):''}</div>`:`<div class="hint no">No veo un crédito de ${esc(money(p.total))} en el archivo del banco.</div>`}
+function renderLista(){
+  const q=norm($('q').value);let L=pedidos;
+  if(tab!=='todos')L=L.filter(p=>p.estado===tab);
+  if(q)L=L.filter(p=>norm([p.nombre,p.telefono,p.numeros.map(pad).join(' '),p.nota].join(' ')).includes(q));
+  if(tab==='apartado')L=[...L].reverse();
+  $('list').innerHTML=L.length?L.map(p=>{const tel=String(p.telefono||'').replace(/\D/g,''),wa=tel?'https://wa.me/'+(tel.startsWith('0')?'593'+tel.slice(1):tel):'';
+    return `<article class="card" data-id="${esc(p.id)}">
+      <button class="th" type="button" data-foto="${esc(p.id)}" ${p.foto?'':'disabled'} aria-label="Ver comprobante">${p.foto?'Cargando…':'Sin foto'}</button>
+      <div><p class="nm">${esc(p.nombre)}</p>
+        <p class="meta">${tel?`<a href="${esc(wa)}" target="_blank" rel="noopener">${esc(p.telefono)}</a> · `:''}${esc(fecha(p.creado))} · ${p.origen==='manual'?'registro manual':'desde la página'}${p.nota?' · '+esc(p.nota):''}</p>
+        <div>${p.numeros.map(n=>`<span class="tk">${pad(n)}</span>`).join('')}</div>
+        <p style="margin:4px 0 0"><b>${esc(money(p.total))}</b> · <span class="est e-${esc(p.estado)}">${p.estado==='apartado'?'Por confirmar':p.estado==='confirmado'?'Confirmado':'Rechazado'}</span></p>
+        ${hint(p)}
+        <div class="acts">${p.estado==='apartado'?`<button class="btn okb" type="button" data-a="confirmar">✓ Confirmar pago</button><button class="btn ol" type="button" data-a="rechazar">✕ Rechazar</button>`:''}${p.estado==='confirmado'?`<button class="lnk" type="button" data-a="apartar">Volver a «por confirmar»</button>`:''}<button class="lnk" type="button" data-a="eliminar">Eliminar</button></div>
+      </div></article>`}).join(''):`<p class="empty">${tab==='apartado'?'No hay pagos por confirmar. 🎉':'No hay pedidos aquí.'}</p>`;
+  for(const b of document.querySelectorAll('[data-foto]:not([disabled])'))cargarFoto(b);
+}
+async function cargarFoto(b){const id=b.dataset.foto;try{let u=fotos.get(id);if(!u){const r=await api('foto/'+id);u=URL.createObjectURL(await r.blob());fotos.set(id,u)}b.innerHTML='';const im=new Image();im.src=u;im.alt='Comprobante';b.append(im)}catch(_){b.textContent='Sin foto'}}
+$('q').addEventListener('input',renderLista);
+$('list').addEventListener('click',async e=>{
+  const f=e.target.closest('[data-foto]');if(f&&fotos.get(f.dataset.foto)){$('vimg').src=fotos.get(f.dataset.foto);$('vista').hidden=false;$('vx').focus();return}
+  const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('[data-id]').dataset.id,p=pedidos.find(x=>x.id===id);if(!p)return;const a=b.dataset.a;
+  const nums=p.numeros.map(pad).join(', ');
+  const txt={confirmar:`¿Confirmar el pago de ${p.nombre} (${nums}, ${money(p.total)})? Hazlo solo si ya viste el dinero en la cuenta.`,
+    rechazar:`¿Rechazar el pedido de ${p.nombre}? Los números ${nums} quedarán libres. El comprobante queda bloqueado para no volver a usarse.`,
+    apartar:`¿Volver el pedido de ${p.nombre} a «por confirmar»?`,eliminar:`¿Eliminar el pedido de ${p.nombre}? Se borra todo, incluido el comprobante. Úsalo solo para corregir errores.`}[a];
+  if(!await pregunta(txt,a==='rechazar'))return;
+  b.disabled=true;try{await api(`pedido/${id}/${a}`,{method:'POST',body:JSON.stringify({nota:$('cnota').value})});await cargar()}catch(err){if(err.message!=='401')alerta(err.message)}finally{b.disabled=false}});
+$('vx').onclick=()=>{$('vista').hidden=true};$('vista').addEventListener('click',e=>{if(e.target.id==='vista')$('vista').hidden=true});
+function pregunta(t,nota){return new Promise(res=>{$('ct').textContent=t;$('cnota').hidden=!nota;$('cnota').value='';$('cok').hidden=false;$('cno').textContent='Cancelar';$('conf').hidden=false;$('cok').focus();
+  const fin=v=>{$('conf').hidden=true;$('cok').onclick=$('cno').onclick=null;res(v)};$('cok').onclick=()=>fin(true);$('cno').onclick=()=>fin(false)})}
+function alerta(t){$('ct').textContent=t;$('cnota').hidden=true;$('cok').hidden=true;$('cno').textContent='Cerrar';$('conf').hidden=false;$('cno').onclick=()=>{$('conf').hidden=true;$('cok').hidden=false}}
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('vista').hidden=true;if(!$('conf').hidden)$('cno').click()}});
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;for(const x of $('tabs').children)x.setAttribute('aria-selected',x===b);
+  const sec={manual:'s-manual',banco:'s-banco',ganadores:'s-ganadores'}[tab]||'s-lista';for(const s of ['s-lista','s-manual','s-banco','s-ganadores'])$(s).hidden=s!==sec;if(sec==='s-lista')renderLista()});
+
+/* venta manual */
+$('mmsg').addEventListener('input',()=>{const t=$('mmsg').value;const mN=t.match(/n[uú]meros?\s*(?:son|es)?\s*:?\s*([\d\s,;.\-–y]+)/i),mNom=t.match(/nombre\s*(?:es)?\s*:?[ \t]*([^\n]+)/i);
+  if(mN)$('mnum').value=[...mN[1].matchAll(/\d{1,3}/g)].map(x=>pad(+x[0])).join(', ');if(mNom)$('mn').value=mNom[1].replace(/[*_~]/g,'').trim().slice(0,80)});
+$('mgo').onclick=async()=>{const nums=[...$('mnum').value.matchAll(/\d{1,3}/g)].map(x=>+x[0]);const b=$('mgo');b.disabled=true;$('mmsgr').textContent='Guardando…';
+  try{await api('manual',{method:'POST',body:JSON.stringify({nombre:$('mn').value,telefono:$('mt').value,numeros:nums,estado:$('mest').value,nota:$('mnota').value})});
+    $('mmsgr').textContent='✓ Venta guardada.';for(const id of ['mmsg','mn','mt','mnum','mnota'])$(id).value='';await cargar()}
+  catch(err){if(err.message!=='401')$('mmsgr').textContent=err.message}finally{b.disabled=false}};
+
+/* ganadores */
+function renderGan(){if($('gform').dataset.done)return;$('gform').dataset.done=1;
+  $('gform').innerHTML=PREMIOS.map((p,i)=>`<label for="g${i}">Premio ${i+1} · ${esc(p)}</label><input id="g${i}" inputmode="numeric" maxlength="3" value="${ganadores[i]===''||ganadores[i]==null?'':pad(ganadores[i])}">`).join('')}
+$('ggo').onclick=async()=>{const g=PREMIOS.map((_,i)=>{const v=$('g'+i).value.replace(/\D/g,'');return v===''?'':+v});
+  const vis=g.filter(v=>v!=='');if(new Set(vis).size!==vis.length){$('gmsg').textContent='Un número no puede ganar dos premios.';return}
+  try{await api('ganadores',{method:'POST',body:JSON.stringify({ganadores:g})});$('gmsg').textContent='✓ Ganadores publicados.'}catch(err){if(err.message!=='401')$('gmsg').textContent=err.message}};
+
+/* banco */
+const scripts={};const loadScript=src=>scripts[src]||(scripts[src]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete scripts[src];ko(new Error('No se pudo cargar el lector de Excel'))};document.head.append(s)}));
+function num(v){if(typeof v==='number')return v;let s=String(v??'').replace(/[^\d,.\-]/g,'');if(!s)return 0;if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(s.includes(','))s=/,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');return parseFloat(s)||0}
+const MES={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12};const p2=n=>String(n).padStart(2,'0');
+function toDate(v){if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+p2(v.getMonth()+1)+'-'+p2(v.getDate());if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+v*864e5);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())}
+  const s=norm(v);let m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return m[1]+'-'+p2(m[2])+'-'+p2(m[3]);m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);if(m)return (m[3].length===2?'20'+m[3]:m[3])+'-'+p2(m[2])+'-'+p2(m[1]);
+  m=s.match(/^(\d{1,2})[-\/ ]([a-z]{3})[a-z]*\.?(?:[-\/ ](\d{2,4}))?/);if(m&&MES[m[2]]){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):String(new Date().getFullYear());return y+'-'+p2(MES[m[2]])+'-'+p2(m[1])}return null}
+function parseCSV(t){const first=t.split(/\r?\n/).slice(0,5).join('\n');const d=[';','\t',','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];const out=[];let row=[],cur='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===d){row.push(cur);cur=''}else if(c==='\n'){row.push(cur.replace(/\r$/,''));out.push(row);row=[];cur=''}else cur+=c}if(cur||row.length){row.push(cur);out.push(row)}return out}
+$('bfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('bmsg').textContent='Leyendo…';
+  try{let rows;if(/\.(csv|txt)$/i.test(f.name))rows=parseCSV(await f.text());else{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+    rows=rows.filter(r=>Array.isArray(r)&&r.some(c=>String(c).trim()!==''));let h=rows.slice(0,40).findIndex(r=>r.some(c=>/fecha/i.test(c))&&r.some(c=>/cr[eé]dito|monto|valor|importe/i.test(c)));if(h<0)throw new Error('No encontré las columnas de fecha y crédito.');
+    const H=rows[h].map(String),pick=re=>H.findIndex(x=>re.test(x));let cc=pick(/cr[eé]dito/i);if(cc<0)cc=pick(/monto|valor|importe/i);const cf=pick(/fecha/i),cd=pick(/descrip|concepto|detalle/i),ct=pick(/^tipo|d\/c|c\/d/i);
+    creditos=[];for(let i=h+1;i<rows.length;i++){const r=rows[i],m=Math.round(num(r[cc])*100)/100;if(!(m>0))continue;if(ct>=0&&!/^(c|cr|\+)/i.test(String(r[ct]).trim()))continue;const fe=toDate(r[cf]);if(!fe)continue;creditos.push({fecha:fe,monto:m,desc:cd>=0?String(r[cd]).trim().slice(0,60):''})}
+    $('bmsg').textContent=`${creditos.length} crédito(s) leídos. Revisa «Por confirmar»: cada pedido muestra si hay un crédito del mismo valor.`;
+    $('btab').innerHTML=creditos.length?`<table><thead><tr><th>Fecha</th><th>Descripción</th><th class="r">Crédito</th></tr></thead><tbody>${creditos.slice(0,500).map(m=>`<tr><td>${esc(m.fecha)}</td><td>${esc(m.desc)}</td><td class="r">${esc(money(m.monto))}</td></tr>`).join('')}</tbody></table>`:'';renderLista()}
+  catch(err){$('bmsg').textContent='No pude leer el archivo: '+err.message}});
+
+if(KEY){$('vapp').hidden=false;cargar()}else salir('');
+}
+</script>
+</body>
+</html>
