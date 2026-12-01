@@ -1,7 +1,7 @@
 // Punto de entrada para Cloudflare Workers: sirve la página (carpeta public) y la API.
-import { onRequestGet as estado } from './functions/api/estado.js';
-import { onRequestPost as pedido } from './functions/api/pedido.js';
-import { onRequest as admin } from './functions/api/admin/[[path]].js';
+import { onRequestGet as estado } from './rifa-por-patty/functions/api/estado.js';
+import { onRequestPost as pedido } from './rifa-por-patty/functions/api/pedido.js';
+import { onRequest as admin } from './rifa-por-patty/functions/api/admin/[[path]].js';
 
 const noEncontrado = () => new Response(JSON.stringify({ error: 'No encontrado.' }), {
   status: 404, headers: { 'content-type': 'application/json; charset=utf-8' } });
